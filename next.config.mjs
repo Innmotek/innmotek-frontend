@@ -8,6 +8,11 @@ const nextConfig = {
         hostname: 'fqrmvgfbrcgyszgefzlp.supabase.co',
         pathname: '/storage/v1/object/public/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'innmotek-backend.onrender.com',
+        pathname: '/api/media/**',
+      },
     ],
   },
   async redirects() {

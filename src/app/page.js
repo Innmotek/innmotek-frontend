@@ -332,7 +332,7 @@ export default async function HomePage() {
                       alt={blog.title}
                       fill
                       className="object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent" />
                     <div className="absolute top-4 left-4 z-10">

@@ -36,7 +36,7 @@ export default function ExpandableCategoryCard({ cat }) {
             alt={cat.title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-95"
-            unoptimized
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-[#161616] text-neutral-700">

@@ -193,8 +193,8 @@ export default async function BlogDetailPage({ params }) {
                 alt={blog.title}
                 fill
                 className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 66vw"
                 priority
-                unoptimized
               />
             </div>
           )}

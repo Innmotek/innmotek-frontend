@@ -5,27 +5,51 @@
  * Uses NEXT_PUBLIC_API_URL environment variable.
  */
 
+import localMediaList from './local-media-manifest.json';
+
+const LOCAL_MEDIA_SET = new Set(Array.isArray(localMediaList) ? localMediaList : []);
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || (
   process.env.NODE_ENV === 'production'
     ? 'https://innmotek-backend.onrender.com/api'
     : 'http://localhost:5000/api'
 );
 
+const BACKEND_ORIGIN = API_BASE.replace(/\/api\/?$/, '');
 const USE_LOCAL_IMAGES = process.env.NEXT_PUBLIC_USE_LOCAL_IMAGES !== 'false';
 
+function extractMediaRelativePath(url) {
+  if (typeof url !== 'string') return null;
+  const markers = ['/storage/v1/object/public/', '/api/media/', '/frontend/images/'];
+  for (const marker of markers) {
+    const idx = url.indexOf(marker);
+    if (idx !== -1) {
+      return url.slice(idx + marker.length).split('?')[0].replace(/^\/+/, '');
+    }
+  }
+  return null;
+}
+
 function normalizeMediaUrls(data) {
-  if (!USE_LOCAL_IMAGES || !data || typeof data !== 'object') return data;
+  if (!data || typeof data !== 'object') return data;
   if (Array.isArray(data)) {
     return data.map(normalizeMediaUrls);
   }
   const result = { ...data };
   for (const [key, val] of Object.entries(result)) {
-    if (typeof val === 'string' && val.includes('/storage/v1/object/public/')) {
-      const parts = val.split('/storage/v1/object/public/');
-      result[key] = `/frontend/images/${parts[1]}`;
-    } else if (typeof val === 'string' && val.includes('https://innmotek-backend.onrender.com/frontend/images/')) {
-      const parts = val.split('https://innmotek-backend.onrender.com/frontend/images/');
-      result[key] = `/frontend/images/${parts[1]}`;
+    if (typeof val === 'string') {
+      const relPath = extractMediaRelativePath(val);
+      if (relPath) {
+        if (USE_LOCAL_IMAGES && LOCAL_MEDIA_SET.has(relPath)) {
+          result[key] = `/frontend/images/${relPath}`;
+        } else if (val.includes('/api/media/') || val.includes('localhost:')) {
+          result[key] = `${BACKEND_ORIGIN}/api/media/${relPath}`;
+        } else if (USE_LOCAL_IMAGES) {
+          result[key] = `${BACKEND_ORIGIN}/api/media/${relPath}`;
+        }
+      } else if (val.includes('localhost:5000/')) {
+        result[key] = val.replace(/^https?:\/\/localhost:5000/, BACKEND_ORIGIN);
+      }
     } else if (typeof val === 'object' && val !== null) {
       result[key] = normalizeMediaUrls(val);
     }

@@ -39,7 +39,7 @@ export const revalidate = 30;
 export default async function AboutPage() {
   const pageData = await getPageBySlug('about-us');
 
-  const pageImage = pageData?.image || 'https://fqrmvgfbrcgyszgefzlp.supabase.co/storage/v1/object/public/products/3e12ee32-093e-43f5-87ab-d90b53a3f6bc.webp';
+  const pageImage = pageData?.image || '/frontend/images/products/3e12ee32-093e-43f5-87ab-d90b53a3f6bc.webp';
 
   // Sanitize description from database (strip duplicate h1/h2 tags if entered in rich text editor)
   let cleanDescription = pageData?.description || '';
@@ -115,7 +115,7 @@ export default async function AboutPage() {
               alt="Innmotek Engineering Facility"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
-              unoptimized
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl border border-white/10 bg-black/70 backdrop-blur-md">

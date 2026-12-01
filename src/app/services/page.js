@@ -66,7 +66,7 @@ export default async function ServicesPage() {
                   alt={srv.title}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  unoptimized
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-neutral-700 bg-[#161616]">

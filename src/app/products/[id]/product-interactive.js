@@ -110,8 +110,8 @@ export default function ProductInteractive({ product, relatedProducts = [] }) {
                 alt={product.title}
                 fill
                 className="object-contain p-6 transition-all duration-300"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 priority
-                unoptimized
               />
             ) : (
               <div className="flex flex-col items-center justify-center text-neutral-600 space-y-2">
@@ -139,7 +139,7 @@ export default function ProductInteractive({ product, relatedProducts = [] }) {
                     alt={`Thumbnail ${idx + 1}`}
                     fill
                     className="object-cover"
-                    unoptimized
+                    sizes="80px"
                   />
                 </button>
               ))}
@@ -426,7 +426,7 @@ export default function ProductInteractive({ product, relatedProducts = [] }) {
                         alt={rel.title}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        unoptimized
+                        sizes="(max-width: 768px) 100vw, 25vw"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-neutral-700">

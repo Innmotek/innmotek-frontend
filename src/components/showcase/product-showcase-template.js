@@ -18,6 +18,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import SafeHtml from '@/components/common/safe-html';
+import { getCdnImageUrl } from '@/lib/storage';
 import {
   ArrowRight,
   CheckCircle2,
@@ -51,6 +52,8 @@ export default function ProductShowcaseTemplate({
   categorySlug,
   ctaText = 'Request Sizing & Pricing'
 }) {
+  const resolvedHeroImage = heroImage ? getCdnImageUrl('categories', heroImage) : null;
+
   return (
     <div className="space-y-20 pb-24">
       {/* =========================================================================
@@ -58,15 +61,15 @@ export default function ProductShowcaseTemplate({
           ========================================================================= */}
       <section className="relative min-h-[580px] sm:min-h-[640px] flex items-center justify-center pt-28 pb-16 overflow-hidden border-b border-[#222222]">
         {/* Full-Bleed Background Media with Vignette */}
-        {heroImage ? (
+        {resolvedHeroImage ? (
           <div className="absolute inset-0 z-0">
             <Image
-              src={heroImage}
+              src={resolvedHeroImage}
               alt={title}
               fill
               className="object-cover object-center"
+              sizes="100vw"
               priority
-              unoptimized
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]/40" />
             <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#0A0A0A]/40 to-[#0A0A0A]/90" />
@@ -178,11 +181,11 @@ export default function ProductShowcaseTemplate({
                     <div className={`lg:col-span-6 relative h-[280px] sm:h-[360px] rounded-2xl overflow-hidden border border-[#2B2B2B] bg-[#181818] ${isEven ? '' : 'lg:order-2'}`}>
                       {sec.image ? (
                         <Image
-                          src={sec.image}
+                          src={getCdnImageUrl('categories', sec.image)}
                           alt={sec.title}
                           fill
                           className="object-cover"
-                          unoptimized
+                          sizes="(max-width: 1024px) 100vw, 50vw"
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-neutral-700">
@@ -360,11 +363,11 @@ export default function ProductShowcaseTemplate({
                     <div className="relative h-56 w-full bg-[#161616] overflow-hidden">
                       {prod.image ? (
                         <Image
-                          src={prod.image}
+                          src={getCdnImageUrl('products', prod.image)}
                           alt={prod.title}
                           fill
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          unoptimized
+                          sizes="(max-width: 768px) 100vw, 33vw"
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-neutral-700">

@@ -78,7 +78,7 @@ export default async function ProjectsPage() {
                     alt={proj.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-neutral-700 bg-[#161616]">
@@ -160,11 +160,11 @@ export default async function ProjectsPage() {
               {/* Schematic Illustration Box */}
               <div className="relative h-[340px] sm:h-[420px] rounded-2xl border border-[#2B2B2B] overflow-hidden bg-[#181818]">
                 <Image
-                  src="https://fqrmvgfbrcgyszgefzlp.supabase.co/storage/v1/object/public/banners/1cfc7b9b-b9f3-4015-be9b-79067eb710e1.webp"
+                  src="/frontend/images/banners/1cfc7b9b-b9f3-4015-be9b-79067eb710e1.webp"
                   alt="Commercial Thermal Architecture"
                   fill
                   className="object-cover"
-                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/30 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl border border-white/10 bg-black/70 backdrop-blur-md space-y-1">

@@ -72,8 +72,8 @@ export default async function ServiceDetailPage({ params }) {
                 alt={service.title}
                 fill
                 className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 66vw"
                 priority
-                unoptimized
               />
             </div>
           )}

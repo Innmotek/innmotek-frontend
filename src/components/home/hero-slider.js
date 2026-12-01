@@ -28,7 +28,7 @@ const DEFAULT_SLIDES = [
     id: 1,
     title: 'Sustainable Thermal Engineering',
     description: 'Pioneering ultra-low energy heat pumps and clean thermal storage engineered for extreme climates.',
-    image: '/images/banners/hero-slide-1.webp',
+    image: '/frontend/images/banners/hero-slide-1.webp',
     media_type: 'image',
     animation_type: 'ken_burns'
   },
@@ -36,7 +36,7 @@ const DEFAULT_SLIDES = [
     id: 2,
     title: 'Aerothermal Heating & Cooling',
     description: 'Advanced thermodynamic efficiency delivering 4.2+ COP coefficients for residential & commercial spaces.',
-    image: '/images/banners/hero-slide-2.webp',
+    image: '/frontend/images/banners/hero-slide-2.webp',
     media_type: 'image',
     animation_type: 'ken_burns'
   },
@@ -44,7 +44,7 @@ const DEFAULT_SLIDES = [
     id: 3,
     title: 'Precision Climate Control',
     description: 'Intelligent multi-zone thermal management designed with quiet variable-inverter technology.',
-    image: '/images/banners/hero-slide-3.webp',
+    image: '/frontend/images/banners/hero-slide-3.webp',
     media_type: 'image',
     animation_type: 'ken_burns'
   },
@@ -52,7 +52,7 @@ const DEFAULT_SLIDES = [
     id: 4,
     title: 'Next-Gen Thermal Performance',
     description: 'Architectural heating innovation built for durability, efficiency, and zero direct fossil emissions.',
-    image: '/images/banners/hero-slide-4.webp',
+    image: '/frontend/images/banners/hero-slide-4.webp',
     media_type: 'image',
     animation_type: 'ken_burns'
   }
@@ -73,7 +73,7 @@ export default function HeroSlider({ banners = [], config = {} }) {
         title: b.title || 'Advanced Thermal Engineering',
         description: b.description || 'Pioneering ultra-low energy heat pumps and clean thermal systems.',
         url: b.url || b.link_url || '',
-        image: b.image || `/images/banners/hero-slide-${(idx % 4) + 1}.webp`,
+        image: b.image || `/frontend/images/banners/hero-slide-${(idx % 4) + 1}.webp`,
         media_type: b.media_type || (b.video_url ? 'video' : 'image'),
         video_url: b.video_url || null,
         animation_type: b.animation_type || globalAnimationType
@@ -201,8 +201,8 @@ export default function HeroSlider({ banners = [], config = {} }) {
                     alt={slide.title || 'Innmotek Thermal Engineering'}
                     fill
                     className="object-cover object-center"
+                    sizes="100vw"
                     priority={idx === 0}
-                    unoptimized
                   />
                 </div>
               )}
